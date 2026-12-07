@@ -1889,13 +1889,14 @@
       return '#4E7250';
     }
 
-    function initApp() {
-      setupEventListeners();
-      renderProfileMenu();
-      updateProfileHeader();
-      syncDateControlsFromSelectedDate();
-      renderAll();
-    }
+   function initApp() {
+    appData.selectedDate = getLocalDateString();
+    setupEventListeners();
+    renderProfileMenu();
+    updateProfileHeader();
+    syncDateControlsFromSelectedDate();
+    renderAll();
+}
 
     function setupEventListeners() {
       // Навигация
