@@ -1,0 +1,3139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>My Life System — Персональный цифровой планер</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My Life System">
+  <meta name="application-name" content="My Life System">
+  <meta name="theme-color" content="#861D40">
+  <style>
+    :root {
+      /* Обновленная палитра My Life System по ТЗ */
+      --milk: #F8F4EB;
+      --beige: #E8DDCD;
+      --burgundy: #861D40;
+      --burgundy-dark: #66122E;
+      --burgundy-soft: #9E2B52;
+      --burgundy-light: rgba(134, 29, 64, 0.08);
+      --burgundy-glow: rgba(134, 29, 64, 0.22);
+      
+      --sage: #A8B49A;
+      --sage-dark: #4A634E;
+      --sage-light: rgba(168, 180, 154, 0.22);
+      
+      --gold: #D5B45B;
+      --gold-dark: #A6852A;
+      --gold-light: rgba(213, 180, 91, 0.18);
+      
+      --powder: #CDA9B4;
+      --powder-light: rgba(205, 169, 180, 0.25);
+      
+      --sky-blue: #B9D8E8;
+      --sky-blue-light: rgba(185, 216, 232, 0.35);
+      
+      --slate-blue: #789BAE;
+      --slate-blue-dark: #4B6E80;
+      --slate-blue-light: rgba(120, 155, 174, 0.16);
+      
+      --text-main: #2A2426;
+      --text-muted: #6E6668;
+      --text-light: #9B9193;
+      --border-subtle: rgba(120, 155, 174, 0.20);
+      --border-card: rgba(255, 255, 255, 0.9);
+      
+      --card-bg: #FFFFFF;
+      --card-subtle: #FAF7F2;
+      --card-hover: #FCFAF7;
+      
+      --shadow-sm: 0 4px 14px rgba(110, 85, 85, 0.05);
+      --shadow-card: 0 10px 28px rgba(90, 70, 70, 0.06), 0 2px 6px rgba(120, 155, 174, 0.04);
+      --shadow-elevated: 0 18px 42px rgba(75, 45, 55, 0.12);
+      
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-full: 999px;
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top right, #EFE4D6 0%, #F8F4EB 45%, #EFE7DC 100%);
+      color: var(--text-main);
+      line-height: 1.5;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .serif-title {
+      font-family: "Georgia", "Playfair Display", "Times New Roman", serif;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    /* БОКОВАЯ ПАНЕЛЬ */
+    .sidebar {
+      width: 260px;
+      background: rgba(248, 244, 235, 0.92);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 30;
+      transition: var(--transition);
+      padding: 22px 16px 18px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .brand-logo-monogram {
+      font-family: "Georgia", serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: 1px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      color: var(--slate-blue-dark);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      color: #554A4C;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text-main);
+      transform: translateX(2px);
+    }
+
+    .nav-item.active {
+      background: var(--burgundy);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(134, 29, 64, 0.28);
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.8;
+      stroke: currentColor;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      color: var(--slate-blue);
+    }
+
+    .nav-item.active .nav-icon {
+      color: #FFFFFF;
+    }
+
+    .sidebar-quote-card {
+      background: linear-gradient(135deg, rgba(185, 216, 232, 0.3), rgba(205, 169, 180, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      text-align: center;
+      margin: 10px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quote-sparkle {
+      color: var(--gold);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .quote-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .quote-heart {
+      font-size: 11px;
+      color: var(--burgundy);
+      margin-top: 3px;
+      display: inline-block;
+    }
+
+    .sidebar-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .settings-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--slate-blue-dark);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 8px 12px;
+      border-radius: var(--radius-full);
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .settings-btn:hover {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--burgundy);
+    }
+
+    /* ГЛАВНАЯ ОБЛАСТЬ */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-bar {
+      height: 76px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .top-left-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(110, 85, 85, 0.04);
+    }
+
+    .pill-btn:hover {
+      background: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .btn-install-pwa {
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: #FFFFFF;
+      border: 1px solid var(--border-card);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 14px rgba(134, 29, 64, 0.28);
+    }
+
+    .btn-install-pwa:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(134, 29, 64, 0.38);
+    }
+
+    .date-pill-group {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-card);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(110, 85, 85, 0.04);
+    }
+
+    .cal-arrow-btn {
+      background: none;
+      border: none;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .cal-arrow-btn:hover {
+      background: rgba(134, 29, 64, 0.08);
+      color: var(--burgundy);
+    }
+
+    .custom-select {
+      background: transparent;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 4px 6px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .top-right-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .inspire-tag {
+      background: linear-gradient(135deg, var(--sky-blue-light), var(--powder-light));
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      border-left: 3px solid var(--burgundy);
+    }
+
+    /* ПЕРЕКЛЮЧАТЕЛЬ ПРОФИЛЯ / АККАУНТА */
+    .profile-switch-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-card);
+      padding: 4px 14px 4px 6px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-switch-btn:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .profile-avatar-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--powder), var(--burgundy));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+
+    .profile-avatar-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-name-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Выпадающее меню профилей */
+    .profile-dropdown {
+      position: absolute;
+      top: 52px;
+      right: 0;
+      width: 280px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid var(--border-card);
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 100;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .profile-dropdown.open {
+      display: flex;
+    }
+
+    .profile-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      gap: 10px;
+    }
+
+    .profile-item:hover {
+      background: var(--card-subtle);
+    }
+
+    .profile-item.active {
+      background: rgba(134, 29, 64, 0.08);
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+
+    .profile-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-item-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--slate-blue-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-blue-dark);
+      flex-shrink: 0;
+    }
+
+    .profile-item-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-item-label {
+      min-width: 0;
+      flex: 1;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+    }
+
+    .profile-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .profile-action-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .profile-action-btn:hover {
+      background: rgba(134, 29, 64, 0.1);
+      color: var(--burgundy);
+    }
+
+    .date-picker-hidden {
+      position: fixed;
+      left: 8px;
+      top: 8px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      border: 0;
+      padding: 0;
+    }
+
+    /* КОНТЕНТ */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 32px 36px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dash-hero {
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* КАРТОЧКИ KPI */
+    .kpi-row-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .premium-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .premium-card:hover {
+      box-shadow: var(--shadow-elevated);
+      transform: translateY(-2px);
+    }
+
+    .kpi-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    /* Небесно-голубые информационные карточки по ТЗ */
+    .kpi-info-card {
+      background: linear-gradient(145deg, #FFFFFF, var(--sky-blue-light));
+      border-color: rgba(185, 216, 232, 0.6);
+    }
+
+    .kpi-ring-wrap {
+      width: 64px;
+      height: 64px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .kpi-ring-svg {
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%;
+    }
+
+    .kpi-ring-bg {
+      stroke: #EADFD7;
+      stroke-width: 6.5;
+      fill: none;
+    }
+
+    .kpi-ring-fill {
+      stroke-width: 6.5;
+      stroke-linecap: round;
+      fill: none;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s ease;
+    }
+
+    .kpi-ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .kpi-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .kpi-header-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--slate-blue-dark);
+    }
+
+    .kpi-main-val {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 2px 0 1px;
+    }
+
+    .kpi-sub-text {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .kpi-card-arrow {
+      color: var(--slate-blue);
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .kpi-card:hover .kpi-card-arrow {
+      color: var(--burgundy);
+      transform: translateX(3px);
+    }
+
+    /* СРЕДНИЙ РЯД ДАШБОРДА */
+    .dashboard-mid-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      padding: 22px;
+    }
+
+    .section-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .view-all-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--burgundy);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .view-all-link:hover {
+      text-decoration: underline;
+    }
+
+    .aesthetic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-pill-row {
+      background: var(--card-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-full);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .item-pill-row:hover {
+      background: #FFFFFF;
+      border-color: rgba(120, 155, 174, 0.3);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .custom-circle-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #C4B5B5;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .custom-circle-check.checked {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .custom-circle-check.checked-burgundy {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .custom-circle-check svg {
+      width: 12px;
+      height: 12px;
+      stroke: #FFFFFF;
+      stroke-width: 3;
+      fill: none;
+      display: none;
+    }
+
+    .custom-circle-check.checked svg,
+    .custom-circle-check.checked-burgundy svg {
+      display: block;
+    }
+
+    .pill-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill-title.done {
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+
+    .badge-pill {
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-subtle);
+      color: var(--slate-blue-dark);
+    }
+
+    /* НИЖНИЙ РЯД ДАШБОРДА */
+    .dashboard-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+    }
+
+    .inspire-banner-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-card);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(248, 244, 235, 0.95), rgba(205, 169, 180, 0.4)), #FAF4EC;
+    }
+
+    .banner-content {
+      z-index: 2;
+      max-width: 65%;
+    }
+
+    .banner-heading {
+      font-family: "Georgia", serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .banner-btn {
+      background: var(--burgundy);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 20px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+      box-shadow: 0 6px 18px rgba(134, 29, 64, 0.28);
+    }
+
+    .banner-btn:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(134, 29, 64, 0.35);
+    }
+
+    .fin-summary-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .fin-chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 52px;
+      margin-bottom: 16px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .bar-col {
+      flex: 1;
+      background: var(--sky-blue-light);
+      border-radius: 4px 4px 0 0;
+      transition: var(--transition);
+    }
+
+    .bar-col.accent {
+      background: var(--burgundy);
+    }
+
+    .fin-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+    }
+
+    .fin-meta-label {
+      color: var(--text-muted);
+    }
+
+    .fin-meta-val {
+      font-weight: 700;
+    }
+
+    /* ЕДИНЫЙ ДИЗАЙН ДЛЯ ВСЕХ ЭКРАНОВ */
+    .screen-header {
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .screen-title {
+      font-size: 28px;
+      color: var(--text-main);
+    }
+
+    .screen-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .btn-burgundy {
+      background: var(--burgundy);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(134, 29, 64, 0.25);
+    }
+
+    .btn-burgundy:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(134, 29, 64, 0.35);
+    }
+
+    /* СЕТКА КАРТОЧЕК */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .item-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: var(--transition);
+    }
+
+    .item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .item-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-top: 10px;
+    }
+
+    .item-card-title.done {
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+
+    .item-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .item-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-icon-del {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-icon-del:hover {
+      color: #D32F2F;
+      background: rgba(211, 47, 47, 0.08);
+    }
+
+    /* Progress bar */
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #EFE4DC;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+    }
+
+    /* Календарь — в небесно-голубых тонах по ТЗ */
+    .calendar-container {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .cal-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .cal-month-name {
+      font-size: 22px;
+      color: var(--text-main);
+    }
+
+    .cal-grid-7 {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .cal-th {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--slate-blue-dark);
+      text-align: center;
+      padding: 8px 0;
+      background: var(--sky-blue-light);
+      border-radius: var(--radius-sm);
+    }
+
+    .cal-day-cell {
+      min-height: 98px;
+      background: var(--card-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cal-day-cell:hover {
+      background: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+      border-color: rgba(120, 155, 174, 0.4);
+    }
+
+    .cal-day-cell.other-month {
+      opacity: 0.35;
+      background: transparent;
+    }
+
+    .cal-day-cell.today {
+      background: #FFFFFF;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 2px var(--burgundy);
+    }
+
+    .cal-day-cell.selected {
+      background: var(--sky-blue-light);
+      border-color: var(--slate-blue);
+    }
+
+    .cal-day-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cal-event-tag {
+      font-size: 11px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .event-tag-goal {
+      background: rgba(134, 29, 64, 0.12);
+      color: var(--burgundy);
+      border-left: 2px solid var(--burgundy);
+    }
+
+    .event-tag-task {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border-left: 2px solid var(--gold);
+    }
+
+    .event-tag-proj {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      border-left: 2px solid var(--sage);
+    }
+
+    /* Привычки трекер */
+    .habit-row-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 16px;
+    }
+
+    .habit-bubble {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(120, 155, 174, 0.25);
+      background: var(--card-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .habit-bubble.done {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    /* Модальные окна */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 36, 38, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-window {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid var(--border-card);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--card-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+      transition: var(--transition);
+      margin-top: 6px;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--burgundy);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px var(--burgundy-glow);
+    }
+
+    /* Блок профиля в модалке настроек */
+    .profile-photo-uploader {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 16px 0 20px;
+      padding: 16px;
+      background: var(--card-subtle);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .profile-photo-preview {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--powder), var(--burgundy));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 24px;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .profile-photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 1080px) {
+      .kpi-row-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .dashboard-mid-grid, .dashboard-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        left: -270px;
+        top: 0;
+        bottom: 0;
+        box-shadow: var(--shadow-elevated);
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .mobile-toggle-btn {
+        display: block !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-bar {
+        padding: 0 16px;
+      }
+      .content-area {
+        padding: 10px 16px 28px;
+      }
+      .kpi-row-grid {
+        grid-template-columns: 1fr;
+      }
+      .inspire-tag {
+        display: none;
+      }
+      .cal-day-cell {
+        min-height: 60px;
+      }
+      .cal-event-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- БОКОВАЯ ПАНЕЛЬ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-block">
+      <div class="brand-logo-monogram">MS</div>
+      <div class="brand-name">My Life System</div>
+      <div class="brand-tagline">Планируй. Развивайся. Живи.</div>
+    </div>
+
+    <ul class="nav-list">
+      <li class="nav-item active" data-screen="dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Главная</span>
+      </li>
+      <li class="nav-item" data-screen="goals">
+        <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+        <span>Цели</span>
+      </li>
+      <li class="nav-item" data-screen="tasks">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        <span>Задачи</span>
+      </li>
+      <li class="nav-item" data-screen="projects">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        <span>Проекты</span>
+      </li>
+      <li class="nav-item" data-screen="habits">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+        <span>Привычки</span>
+      </li>
+      <li class="nav-item" data-screen="calendar">
+        <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Календарь</span>
+      </li>
+      <li class="nav-item" data-screen="finance">
+        <svg class="nav-icon" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        <span>Финансы</span>
+      </li>
+      <li class="nav-item" data-screen="notes">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span>Заметки</span>
+      </li>
+      <li class="nav-item" data-screen="stats">
+        <svg class="nav-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span>Статистика</span>
+      </li>
+      <li class="nav-item" data-screen="guide">
+        <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <span>Гайд и PWA</span>
+      </li>
+    </ul>
+
+    <div class="sidebar-quote-card">
+      <div class="quote-sparkle">✦</div>
+      <div class="quote-text">Большие цели начинаются с маленьких шагов</div>
+      <div class="quote-heart">♡</div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button type="button" class="settings-btn" id="openSettingsBtn" title="Настройки профиля">
+        <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>Профиль и аватар</span>
+      </button>
+      <button type="button" class="settings-btn" id="openAdminBtn" title="Панель владельца">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+        <span>Панель владельца</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+  <div class="main-wrapper">
+    <!-- ВЕРХНИЙ БАР -->
+    <header class="top-bar">
+      <div class="top-left-controls">
+        <button type="button" class="pill-btn mobile-toggle-btn" id="menuToggleBtn" style="display: none; padding: 8px 12px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+
+        <button type="button" class="btn-install-pwa" id="btnInstallPwaTop">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Установить приложение</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="btnToday" aria-label="Выбрать дату">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line></svg>
+          <span>Сегодня</span>
+        </button>
+        <input type="date" id="headerDatePicker" class="date-picker-hidden" aria-label="Выбрать дату">
+
+        <div class="date-pill-group">
+          <button type="button" class="cal-arrow-btn" id="btnCalPrevHeader">‹</button>
+          <button type="button" class="cal-arrow-btn" id="btnCalNextHeader">›</button>
+          <select class="custom-select" id="selectMonth">
+            <option value="0">Январь</option>
+            <option value="1">Февраль</option>
+            <option value="2">Март</option>
+            <option value="3">Апрель</option>
+            <option value="4">Май</option>
+            <option value="5">Июнь</option>
+            <option value="6">Июль</option>
+            <option value="7">Август</option>
+            <option value="8">Сентябрь</option>
+            <option value="9">Октябрь</option>
+            <option value="10">Ноябрь</option>
+            <option value="11" selected>Декабрь</option>
+          </select>
+          <select class="custom-select" id="selectYear">
+            <option value="2025">2025</option>
+            <option value="2026" selected>2026</option>
+            <option value="2027">2027</option>
+          </select>
+          <span style="font-size: 13px; color: var(--text-muted); font-weight: 500;" id="dayNumberBadge">10</span>
+        </div>
+      </div>
+
+      <div class="top-right-profile">
+        <div class="inspire-tag">
+          <span>Ты справишься. ♡</span>
+        </div>
+
+        <!-- ИНТЕРАКТИВНЫЙ АККАУНТ / ПРОФИЛЬ -->
+        <div class="profile-switch-btn" id="profileSwitchBtn" title="Сменить аккаунт или аватар">
+          <div class="profile-avatar-mini" id="currentProfileAvatar">
+            <span>Ю</span>
+          </div>
+          <span class="profile-name-label" id="currentProfileName">Юлия (Основной)</span>
+          <span style="font-size: 10px; color: var(--text-muted);">▼</span>
+        </div>
+
+        <!-- Выпадающий список выбора аккаунтов -->
+        <div class="profile-dropdown" id="profileDropdown">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--slate-blue-dark); padding: 4px 8px;">Выберите аккаунт:</div>
+          <div id="profileDropdownList"></div>
+          <div style="border-top: 1px solid var(--border-subtle); margin-top: 4px; padding-top: 6px; display: flex; flex-direction: column; gap: 4px;">
+            <button type="button" class="btn-icon-del" id="btnCreateNewProfile" style="width: 100%; text-align: left; padding: 6px 8px; color: var(--burgundy);">+ Создать новый профиль</button>
+            <button type="button" class="btn-icon-del" id="btnEditCurrentProfile" style="width: 100%; text-align: left; padding: 6px 8px; color: var(--slate-blue-dark);">📷 Настроить аватар и имя</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- СКРОЛЛ-ОБЛАСТЬ КОНТЕНТА -->
+    <main class="content-area">
+
+      <!-- 1. ДАШБОРД -->
+      <section class="screen active" id="screen-dashboard">
+        <div class="dash-hero">
+          <h1 class="hero-title serif-title">Личный центр управления</h1>
+          <p class="hero-subtitle">Следи за прогрессом, достигай целей и создавай жизнь мечты ♡</p>
+        </div>
+
+        <!-- 4 KPI Карточки верхнего ряда (инфо-карточки дополнены небесно-голубыми тонами) -->
+        <div class="kpi-row-grid">
+          <div class="premium-card kpi-card kpi-info-card" id="kpiCardGoals">
+            <div class="kpi-ring-wrap">
+              <svg class="kpi-ring-svg" viewBox="0 0 36 36">
+                <path class="kpi-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="kpi-ring-fill" id="ringGoals" stroke="#861D40" stroke-dasharray="100, 100" stroke-dashoffset="67" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <div class="kpi-ring-text" id="ringGoalsText">33%</div>
+            </div>
+            <div class="kpi-info">
+              <div class="kpi-header-label">Цели дня / общие</div>
+              <div class="kpi-main-val" id="kpiGoalsVal">1 / 3</div>
+              <div class="kpi-sub-text">выполнено</div>
+            </div>
+            <div class="kpi-card-arrow">›</div>
+          </div>
+
+          <div class="premium-card kpi-card kpi-info-card" id="kpiCardTasks">
+            <div class="kpi-ring-wrap">
+              <svg class="kpi-ring-svg" viewBox="0 0 36 36">
+                <path class="kpi-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="kpi-ring-fill" id="ringTasks" stroke="#D5B45B" stroke-dasharray="100, 100" stroke-dashoffset="33" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <div class="kpi-ring-text" id="ringTasksText">67%</div>
+            </div>
+            <div class="kpi-info">
+              <div class="kpi-header-label">Задачи на день</div>
+              <div class="kpi-main-val" id="kpiTasksVal">3 задачи</div>
+              <div class="kpi-sub-text" id="kpiTasksSub">2 завершено</div>
+            </div>
+            <div class="kpi-card-arrow">›</div>
+          </div>
+
+          <div class="premium-card kpi-card kpi-info-card" id="kpiCardHabits">
+            <div class="kpi-ring-wrap">
+              <svg class="kpi-ring-svg" viewBox="0 0 36 36">
+                <path class="kpi-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="kpi-ring-fill" id="ringHabits" stroke="#A8B49A" stroke-dasharray="100, 100" stroke-dashoffset="25" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <div class="kpi-ring-text" id="ringHabitsText">75%</div>
+            </div>
+            <div class="kpi-info">
+              <div class="kpi-header-label">Привычки за день</div>
+              <div class="kpi-main-val" id="kpiHabitsVal">3 / 4</div>
+              <div class="kpi-sub-text">выполнено сегодня</div>
+            </div>
+            <div class="kpi-card-arrow">›</div>
+          </div>
+
+          <div class="premium-card kpi-card kpi-info-card" id="kpiCardFinance">
+            <div style="width: 54px; height: 54px; border-radius: 50%; background: var(--sky-blue-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--slate-blue-dark);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            </div>
+            <div class="kpi-info">
+              <div class="kpi-header-label">Доступный баланс</div>
+              <div class="kpi-main-val" id="kpiBalanceVal">39 000 ₽</div>
+              <div class="kpi-sub-text" id="kpiFutureIncome">Остаток: ~ 140 000 ₽</div>
+            </div>
+            <div class="kpi-card-arrow">›</div>
+          </div>
+        </div>
+
+        <!-- СРЕДНИЙ РЯД -->
+        <div class="dashboard-mid-grid">
+          <div class="section-card">
+            <div class="section-card-header">
+              <div class="card-title-group">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--burgundy)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle></svg>
+                <h2 class="section-card-title">Цели и ключевые задачи дня</h2>
+              </div>
+              <span class="view-all-link" id="linkAllTasks">Все задачи →</span>
+            </div>
+            <div class="aesthetic-list" id="dashTasksPillsList"></div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-card-header">
+              <div class="card-title-group">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <h2 class="section-card-title">Активные проекты</h2>
+              </div>
+              <span class="view-all-link" id="linkAllProjects">Все проекты →</span>
+            </div>
+            <div class="aesthetic-list" id="dashProjectsPillsList"></div>
+          </div>
+        </div>
+
+        <!-- НИЖНИЙ РЯД -->
+        <div class="dashboard-bottom-grid">
+          <div class="inspire-banner-card">
+            <div class="banner-content">
+              <h3 class="banner-heading">Планируй с любовью.<br>Достигай с удовольствием ♡</h3>
+              <button type="button" class="banner-btn" id="bannerBtnGoals">Открыть цели →</button>
+            </div>
+          </div>
+
+          <div class="fin-summary-card">
+            <div class="section-card-header">
+              <h2 class="section-card-title">Финансовая сводка</h2>
+              <span class="view-all-link" id="linkAllFinance">Детали →</span>
+            </div>
+            <div class="fin-chart-bars">
+              <div class="bar-col" style="height: 35%;"></div>
+              <div class="bar-col" style="height: 60%;"></div>
+              <div class="bar-col" style="height: 45%;"></div>
+              <div class="bar-col" style="height: 80%;"></div>
+              <div class="bar-col accent" style="height: 100%;"></div>
+              <div class="bar-col" style="height: 55%;"></div>
+              <div class="bar-col" style="height: 70%;"></div>
+            </div>
+            <div>
+              <div class="fin-meta-row">
+                <span class="fin-meta-label">Доходы за месяц</span>
+                <span class="fin-meta-val" style="color: var(--sage-dark);" id="dashIncomeVal">+ 145 000 ₽ ▲</span>
+              </div>
+              <div class="fin-meta-row">
+                <span class="fin-meta-label">Расходы за месяц</span>
+                <span class="fin-meta-val" style="color: var(--burgundy);" id="dashExpenseVal">- 6 900 ₽ ▼</span>
+              </div>
+              <div class="fin-meta-row" style="border-top: 1px solid var(--border-subtle); margin-top: 4px; padding-top: 8px;">
+                <span class="fin-meta-label">Остаток</span>
+                <span class="fin-meta-val" id="dashNetVal">138 100 ₽</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ЦЕЛИ -->
+      <section class="screen" id="screen-goals">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title serif-title">Система целей</h1>
+            <p class="screen-subtitle">Управляйте стратегическими ориентирами и шагами к мечте</p>
+          </div>
+          <button type="button" class="btn-burgundy" id="btnAddGoalMain">+ Новая цель</button>
+        </div>
+
+        <div class="section-card" style="margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; margin-bottom: 8px;">
+            <span>Общий прогресс достижения целей</span>
+            <span id="goalsTotalPercent" style="color: var(--burgundy);">33%</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="goalsProgressBar" style="width: 33%; background: var(--burgundy);"></div>
+          </div>
+        </div>
+
+        <div class="items-grid" id="goalsListGrid"></div>
+      </section>
+
+      <!-- 3. ЗАДАЧИ -->
+      <section class="screen" id="screen-tasks">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title serif-title">Задачи и фокус дня</h1>
+            <p class="screen-subtitle">Ежедневный трекер дел с привязкой по сферам жизни</p>
+          </div>
+          <button type="button" class="btn-burgundy" id="btnAddTaskMain">+ Новая задача</button>
+        </div>
+
+        <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; margin-bottom: 18px;" id="taskCategoryFilters">
+          <button type="button" class="pill-btn" style="background: var(--burgundy); color: #FFF;" data-cat="Все">Все задачи</button>
+          <button type="button" class="pill-btn" data-cat="Работа">Работа</button>
+          <button type="button" class="pill-btn" data-cat="Личное">Личное</button>
+          <button type="button" class="pill-btn" data-cat="Финансы">Финансы</button>
+          <button type="button" class="pill-btn" data-cat="Семья">Семья</button>
+          <button type="button" class="pill-btn" data-cat="Здоровье">Здоровье</button>
+          <button type="button" class="pill-btn" data-cat="Обучение">Обучение</button>
+          <button type="button" class="pill-btn" data-cat="Дом">Дом</button>
+        </div>
+
+        <div class="items-grid" id="tasksListGrid"></div>
+      </section>
+
+      <!-- 4. ПРОЕКТЫ -->
+      <section class="screen" id="screen-projects">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title serif-title">Стратегические проекты</h1>
+            <p class="screen-subtitle">Крупные направления и продукты с контролем сроков</p>
+          </div>
+          <button type="button" class="btn-burgundy" id="btnAddProjectMain">+ Новый проект</button>
+        </div>
+
+        <div class="section-card" style="margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; margin-bottom: 8px;">
+            <span>Выполнение проектов</span>
+            <span id="projectsTotalPercent" style="color: var(--gold-dark);">0%</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="projectsProgressBar" style="width: 0%; background: var(--gold);"></div>
+          </div>
+        </div>
+
+        <div class="items-grid" id="projectsListGrid"></div>
+      </section>
+
+      <!-- 5. ПРИВЫЧКИ -->
+      <section class="screen" id="screen-habits">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title serif-title">Трекер привычек</h1>
+            <p class="screen-subtitle">Формирование регулярных действий в один клик</p>
+          </div>
+          <button type="button" class="btn-burgundy" id="btnAddHabitMain">+ Новая привычка</button>
+        </div>
+
+        <div class="section-card" id="habitsFullCard">
+          <div id="habitsFullList"></div>
+        </div>
+      </section>
+
+      <!-- 6. КАЛЕНДАРЬ -->
+      <section class="screen" id="screen-calendar">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title serif-title">Интерактивный календарь</h1>
+            <p class="screen-subtitle">Единый обзор всех событий и дедлайнов месяца</p>
+          </div>
+        </div>
+
+        <div class="calendar-container">
+          <div class="cal-header-row">
+            <h2 class="cal-month-name serif-title" id="calFullTitle">Декабрь 2026</h2>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="pill-btn" id="btnCalFullPrev">‹ Назад</button>
+              <button type="button" class="pill-btn" id="btnCalFullToday">Сегодня</button>
+              <button type="button" class="pill-btn" id="btnCalFullNext">Вперёд ›</button>
+            </div>
+          </div>
+
+          <div class="cal-grid-7" id="calDaysGridFull"></div>
+        </div>
+      </section>
+
+      <!-- 7. ФИНАНСЫ -->
+      <section class="screen" id="screen-finance">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title serif-title">Управление финансами</h1>
+            <p class="screen-subtitle">Учёт доходов, расходов и разделение баланса</p>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="btn-burgundy" id="btnAddIncomeMain">+ Доход</button>
+            <button type="button" class="pill-btn" style="border-color: var(--burgundy); color: var(--burgundy);" id="btnAddExpenseMain">+ Расход</button>
+          </div>
+        </div>
+
+        <div class="kpi-row-grid" style="margin-bottom: 24px;">
+          <div class="premium-card">
+            <div class="kpi-header-label">Текущий доступный баланс</div>
+            <div class="kpi-main-val" id="finPageBalance">39 000 ₽</div>
+            <div class="kpi-sub-text">на наступившие даты</div>
+          </div>
+          <div class="premium-card">
+            <div class="kpi-header-label">Доходы за месяц</div>
+            <div class="kpi-main-val" style="color: var(--sage-dark);" id="finPageIncome">+145 000 ₽</div>
+            <div class="kpi-sub-text">фактически получено</div>
+          </div>
+          <div class="premium-card">
+            <div class="kpi-header-label">Расходы за месяц</div>
+            <div class="kpi-main-val" style="color: var(--burgundy);" id="finPageExpense">-6 900 ₽</div>
+            <div class="kpi-sub-text">все списания</div>
+          </div>
+          <div class="premium-card">
+            <div class="kpi-header-label">Будущие поступления</div>
+            <div class="kpi-main-val" style="color: var(--gold-dark);" id="finPageFuture">+140 000 ₽</div>
+            <div class="kpi-sub-text">ещё не на балансе</div>
+          </div>
+        </div>
+
+        <div class="dashboard-mid-grid">
+          <div class="section-card">
+            <h3 class="section-card-title" style="margin-bottom: 14px;">💰 Доходы</h3>
+            <div class="aesthetic-list" id="finIncomesList"></div>
+          </div>
+          <div class="section-card">
+            <h3 class="section-card-title" style="margin-bottom: 14px;">💸 Расходы</h3>
+            <div class="aesthetic-list" id="finExpensesList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. ЗАМЕТКИ -->
+      <section class="screen" id="screen-notes">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title serif-title">Заметки и идеи</h1>
+            <p class="screen-subtitle">Пространство для рефлексии и вдохновения</p>
+          </div>
+          <button type="button" class="btn-burgundy" id="btnAddNoteMain">+ Новая заметка</button>
+        </div>
+
+        <div class="items-grid" id="notesListGrid"></div>
+      </section>
+
+      <!-- 9. СТАТИСТИКА -->
+      <section class="screen" id="screen-stats">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title serif-title">Сквозная статистика</h1>
+            <p class="screen-subtitle">Автоматические показатели продуктивности всей системы</p>
+          </div>
+        </div>
+
+        <div class="dashboard-mid-grid">
+          <div class="section-card">
+            <h3 class="section-card-title" style="margin-bottom: 16px;">Распределение задач по сферам</h3>
+            <div id="statsSpheresList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+          </div>
+          <div class="section-card">
+            <h3 class="section-card-title" style="margin-bottom: 16px;">Сводные итоги</h3>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Всего задач:</span><span style="font-weight: 700;" id="stTotalTasks">3</span></div>
+              <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Завершено:</span><span style="font-weight: 700; color: var(--sage-dark);" id="stDoneTasks">2</span></div>
+              <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">В процессе:</span><span style="font-weight: 700; color: var(--gold-dark);" id="stInProgTasks">1</span></div>
+              <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Продуктивность:</span><span style="font-weight: 700;" id="stProdPercent">67%</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. ГАЙД И УСТАНОВКА PWA -->
+      <section class="screen" id="screen-guide">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title serif-title">Руководство и установка PWA</h1>
+            <p class="screen-subtitle">Как установить приложение на телефон или компьютер и передавать его покупателям</p>
+          </div>
+          <button type="button" class="btn-burgundy" id="btnInstallPwaGuide">📲 Установить приложение</button>
+        </div>
+
+        <div class="section-card" style="margin-bottom: 16px; border-left: 4px solid var(--burgundy);">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--burgundy); margin-bottom: 8px;">📲 Установка как PWA (иконка на экране)</h3>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
+            <strong>На iPhone (iOS / Safari):</strong><br>
+            1. Откройте планер в Safari.<br>
+            2. Нажмите нижнюю кнопку «Поделиться» (квадрат со стрелкой вверх ⬆️).<br>
+            3. Прокрутите вниз и выберите <strong>«На экран “Домой”»</strong> (Add to Home Screen).<br>
+            4. Нажмите «Добавить». Планер появится как отдельное приложение и будет открываться во весь экран без рамок браузера!<br><br>
+            <strong>На Android (Chrome):</strong><br>
+            Нажмите кнопку «Установить приложение» в верхнем баре или в меню браузера выберите <strong>«Установить приложение»</strong>.<br><br>
+            <strong>На компьютере (Windows / Mac):</strong><br>
+            В Chrome или Edge в правой части адресной строки нажмите иконку «Установить» либо просто сохраните файл и открывайте автономно.
+          </p>
+        </div>
+
+        <div class="section-card" style="margin-bottom: 16px;">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--burgundy); margin-bottom: 8px;">1. Главный принцип сквозной связи</h3>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Любая цель или задача, созданная с датой, моментально появляется на Главном дашборде, в интерактивном Календаре и автоматически пересчитывает показатели продуктивности без повторного ввода.</p>
+        </div>
+
+        <div class="section-card" style="margin-bottom: 16px;">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--burgundy); margin-bottom: 8px;">2. Логика будущих доходов</h3>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Доходы будущих дней не попадают в текущий баланс до наступления нужной даты. Они сохраняются в графе «Ожидается», чтобы вы точно знали, сколько денег у вас есть прямо сегодня.</p>
+        </div>
+
+        <div class="section-card" style="margin-bottom: 16px;">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--burgundy); margin-bottom: 8px;">3. Переключение между профилями</h3>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">В правом верхнем углу вы можете кликнуть по своему профилю и переключиться между личным аккаунтом, рабочим пространством или создать новый профиль с собственным аватаром. Данные каждого профиля изолированы!</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО СОЗДАНИЯ ЗАПИСИ -->
+  <div class="modal-overlay" id="entryModal">
+    <div class="modal-window">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 class="serif-title" style="font-size: 20px;" id="modalHeading">Новая запись</h3>
+        <button type="button" class="btn-icon-del" id="btnModalClose" style="font-size: 18px;">✕</button>
+      </div>
+
+      <div id="modalFormWrapper">
+        <input type="hidden" id="entryType">
+
+        <div style="margin-bottom: 14px;" id="formGroupTitle">
+          <label style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--slate-blue-dark);" id="labelTitle">Название</label>
+          <input type="text" class="form-input" id="inputTitle" placeholder="Что нужно сделать?">
+        </div>
+
+        <div style="margin-bottom: 14px;" id="formGroupDate">
+          <label style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--slate-blue-dark);">Дата / Дедлайн</label>
+          <input type="date" class="form-input" id="inputDate">
+        </div>
+
+        <div style="margin-bottom: 14px;" id="formGroupCategory">
+          <label style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--slate-blue-dark);">Сфера жизни / Категория</label>
+          <select class="form-select" id="selectCategory">
+            <option value="Работа">Работа</option>
+            <option value="Личное">Личное</option>
+            <option value="Финансы">Финансы</option>
+            <option value="Семья">Семья</option>
+            <option value="Здоровье">Здоровье</option>
+            <option value="Обучение">Обучение</option>
+            <option value="Дом">Дом</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 14px; display: none;" id="formGroupAmount">
+          <label style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--slate-blue-dark);">Сумма (₽)</label>
+          <input type="number" class="form-input" id="inputAmount" placeholder="Например: 5000">
+        </div>
+
+        <div style="margin-bottom: 14px;" id="formGroupDesc">
+          <label style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--slate-blue-dark);" id="labelDesc">Описание / Комментарий</label>
+          <textarea class="form-textarea" id="inputDesc" rows="3" placeholder="Дополнительные детали..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;">
+          <button type="button" class="pill-btn" id="btnModalCancel">Отмена</button>
+          <button type="button" class="btn-burgundy" id="btnModalSave">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПРОФИЛЯ И АВАТАРА -->
+  <div class="modal-overlay" id="profileEditModal">
+    <div class="modal-window">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 class="serif-title" style="font-size: 20px;">Настройки профиля и фото</h3>
+        <button type="button" class="btn-icon-del" id="btnProfileModalClose" style="font-size: 18px;">✕</button>
+      </div>
+
+      <div class="profile-photo-uploader">
+        <div class="profile-photo-preview" id="modalAvatarPreview">
+          <span>Ю</span>
+        </div>
+        <div style="flex: 1;">
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 6px;">Фотография профиля</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <label class="btn-burgundy" style="padding: 6px 14px; font-size: 12px; cursor: pointer;">
+              Загрузить фото
+              <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
+            </label>
+            <button type="button" class="pill-btn" id="btnRemoveAvatar" style="padding: 6px 14px; font-size: 12px;">Удалить</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <label style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--slate-blue-dark);">Имя профиля</label>
+        <input type="text" class="form-input" id="inputProfileName" placeholder="Ваше имя">
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <button type="button" class="pill-btn" id="btnProfileModalCancel">Закрыть</button>
+        <button type="button" class="btn-burgundy" id="btnProfileModalSave">Сохранить изменения</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПАНЕЛИ ВЛАДЕЛЬЦА / АДМИНКИ -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal-window" style="max-width: 600px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 class="serif-title" style="font-size: 20px;">Панель владельца My Life System</h3>
+        <button type="button" class="btn-icon-del" id="btnAdminModalClose" style="font-size: 18px;">✕</button>
+      </div>
+
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">
+        Здесь подготовлена архитектура для управления покупками, создания одноразовых ключей доступа, генерации приглашений и отправки централизованных обновлений.
+      </p>
+
+      <div style="background: var(--card-subtle); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-bottom: 16px;">
+        <div style="font-size: 12px; font-weight: 700; color: var(--burgundy); text-transform: uppercase; margin-bottom: 6px;">Генератор одноразовой ссылки покупателя</div>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" class="form-input" id="generatedInviteInput" readonly value="https://diana-shtoda.github.io/My-life-System/?invite=mls_init_2026" style="margin-top: 0; font-size: 12px;">
+          <button type="button" class="btn-burgundy" id="btnCopyInvite" style="padding: 8px 14px; font-size: 12px; flex-shrink: 0;">Скопировать</button>
+        </div>
+      </div>
+
+      <div style="background: var(--card-subtle); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-bottom: 16px;">
+        <div style="font-size: 12px; font-weight: 700; color: var(--slate-blue-dark); text-transform: uppercase; margin-bottom: 6px;">Статус облачной синхронизации и SMS</div>
+        <div style="font-size: 13px; color: var(--text-muted);">
+          Режим: <strong>Автономный (Local First) + готовность к Cloud API</strong><br>
+          Версия приложения: <strong>v2.1 (PWA Ready)</strong><br>
+          Конфликты данных: <strong>0 (Локальная база целостна)</strong>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="button" class="pill-btn" id="btnAdminModalClose2">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // БЕЗОПАСНАЯ ОБЕРТКА ДЛЯ ХРАНЕНИЯ ДАННЫХ
+    const SafeStorage = {
+      memoryStore: {},
+      getItem(key) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (e) {}
+        return this.memoryStore[key] || null;
+      },
+      setItem(key, value) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(key, value);
+          }
+        } catch (e) {}
+        this.memoryStore[key] = String(value);
+      }
+    };
+
+    function getLocalDateString() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    // СИСТЕМА ПРОФИЛЕЙ И ИЗОЛИРОВАННЫХ АККАУНТОВ
+    const profiles = {
+      p_main: {
+        name: "Юлия (Основной)",
+        avatarLetter: "Ю",
+        avatarImage: "",
+        selectedDate: getLocalDateString(),
+        goals: [
+          { id: "g1", title: "Создать планер My Life System", date: "2026-12-15", category: "Работа", done: false, desc: "Протестировать автономность и дизайн" },
+          { id: "g2", title: "Портфолио с карточками товаров", date: "2026-12-25", category: "Работа", done: false, desc: "Примеры для маркетплейсов" },
+          { id: "g3", title: "Сформировать подушку безопасности", date: "2026-12-31", category: "Финансы", done: true, desc: "Вклад в банке" }
+        ],
+        tasks: [
+          { id: "t1", title: "Протестировать автоподсчет на Дашборде", date: "2026-12-10", category: "Работа", done: false, deadline: "12:00" },
+          { id: "t2", title: "Оформить визуал планера в обновленной палитре", date: "2026-12-10", category: "Работа", done: true, deadline: "16:00" },
+          { id: "t3", title: "Прогулка на свежем воздухе 30 мин", date: "2026-12-10", category: "Здоровье", done: true, deadline: "19:00" }
+        ],
+        projects: [
+          { id: "p1", num: 1, title: "Создание веб-планера My Life System", deadline: "2026-12-15", done: false },
+          { id: "p2", num: 2, title: "Портфолио с карточками товаров", deadline: "2026-12-25", done: false },
+          { id: "p3", num: 3, title: "Запуск личного блога для работы", deadline: "2026-12-28", done: false }
+        ],
+        habits: [
+          { id: "h1", name: "Пить 2 л воды", records: { "2026-12-10": true } },
+          { id: "h2", name: "Чтение книги (20 стр)", records: { "2026-12-10": true } },
+          { id: "h3", name: "Утренняя зарядка", records: { "2026-12-10": true } },
+          { id: "h4", name: "Вечерняя рефлексия", records: { "2026-12-10": false } }
+        ],
+        finances: [
+          { id: "f1", type: "income", date: "2026-12-01", title: "Аванс за проект", category: "Работа", amount: 45000, comment: "Основная часть" },
+          { id: "f2", type: "income", date: "2026-12-15", title: "Зарплата / Финал", category: "Работа", amount: 140000, comment: "Плановое поступление" },
+          { id: "f3", type: "expense", date: "2026-12-05", title: "Продукты", category: "Дом", amount: 4800, comment: "Супермаркет" },
+          { id: "f4", type: "expense", date: "2026-12-08", title: "Связь и интернет", category: "Личное", amount: 2100, comment: "Оплата услуг" }
+        ],
+        notes: [
+          { id: "n1", category: "Идеи", text: "Добавить кнопку выгрузки резервной копии данных в JSON для удобного переноса между устройствами." },
+          { id: "n2", category: "Рефлексия", text: "Планировать утро накануне вечером дает потрясающее ощущение спокойствия." }
+        ]
+      },
+      p_work: {
+        name: "Рабочий / Проекты",
+        avatarLetter: "💼",
+        avatarImage: "",
+        selectedDate: getLocalDateString(),
+        goals: [
+          { id: "gw1", title: "Запустить продажи планера на WB и Ozon", date: "2026-12-20", category: "Работа", done: false, desc: "Оформить карточки и инфографику" }
+        ],
+        tasks: [
+          { id: "tw1", title: "Составить техническое задание буклета", date: "2026-12-10", category: "Работа", done: true, deadline: "14:00" },
+          { id: "tw2", title: "Провести ревью макетов", date: "2026-12-10", category: "Работа", done: false, deadline: "18:00" }
+        ],
+        projects: [
+          { id: "pw1", num: 1, title: "Масштабирование магазина", deadline: "2026-12-30", done: false }
+        ],
+        habits: [
+          { id: "hw1", name: "Анализ метрик дня", records: { "2026-12-10": true } }
+        ],
+        finances: [
+          { id: "fw1", type: "income", date: "2026-12-10", title: "Оплата по договору", category: "Работа", amount: 80000, comment: "Клиент #1" }
+        ],
+        notes: [
+          { id: "nw1", category: "Важное", text: "Проверить поставки и остатки на складе." }
+        ]
+      },
+      p_personal: {
+        name: "Личное и Семья",
+        avatarLetter: "🌿",
+        avatarImage: "",
+        selectedDate: getLocalDateString(),
+        goals: [
+          { id: "gp1", title: "Семейная поездка на выходные", date: "2026-12-28", category: "Семья", done: false, desc: "Забронировать домик в лесу" }
+        ],
+        tasks: [
+          { id: "tp1", title: "Купить подарки близким", date: "2026-12-10", category: "Семья", done: true, deadline: "17:00" },
+          { id: "tp2", title: "Записаться на спа", date: "2026-12-10", category: "Здоровье", done: false, deadline: "19:30" }
+        ],
+        projects: [
+          { id: "pp1", num: 1, title: "Уютный ремонт в гостиной", deadline: "2026-12-31", done: false }
+        ],
+        habits: [
+          { id: "hp1", name: "Медитация 15 минут", records: { "2026-12-10": true } },
+          { id: "hp2", name: "Прогулка без телефона", records: { "2026-12-10": true } }
+        ],
+        finances: [
+          { id: "fp1", type: "expense", date: "2026-12-10", title: "Подарки к Новому Году", category: "Семья", amount: 12000, comment: "Сюрпризы" }
+        ],
+        notes: [
+          { id: "np1", category: "Мысли", text: "Ценить каждый момент с любимыми людьми." }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = 'myLifeSystemData_v2';
+    let savedState = null;
+    try {
+      const raw = SafeStorage.getItem(STORAGE_KEY);
+      if (raw) savedState = JSON.parse(raw);
+    } catch (e) {}
+
+    if (savedState && savedState.profiles && typeof savedState.profiles === 'object') {
+      Object.keys(savedState.profiles).forEach(pid => {
+        if (savedState.profiles[pid] && typeof savedState.profiles[pid] === 'object') {
+          profiles[pid] = savedState.profiles[pid];
+        }
+      });
+    }
+
+    let currentProfileId = (savedState && profiles[savedState.currentProfileId]) ? savedState.currentProfileId : 'p_main';
+    let appData = profiles[currentProfileId];
+    let calYear = Number((appData.selectedDate || getLocalDateString()).slice(0, 4));
+    let calMonth = Number((appData.selectedDate || getLocalDateString()).slice(5, 7)) - 1;
+    let currentTaskFilter = 'Все';
+
+    function getProgressColor(percent) {
+      if (percent < 45) return '#861D40';
+      if (percent < 100) return '#D5B45B';
+      return '#A8B49A';
+    }
+
+    function initApp() {
+      if (!appData.selectedDate) appData.selectedDate = getLocalDateString();
+      setupEventListeners();
+      renderProfileMenu();
+      updateProfileHeader();
+      syncDateControlsFromSelectedDate();
+      renderAll();
+    }
+
+    function setupEventListeners() {
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const scr = item.getAttribute('data-screen');
+          switchScreen(scr);
+          document.getElementById('sidebar').classList.remove('open');
+        });
+      });
+
+      document.getElementById('menuToggleBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('open');
+      });
+
+      document.getElementById('kpiCardGoals').addEventListener('click', () => switchScreen('goals'));
+      document.getElementById('kpiCardTasks').addEventListener('click', () => switchScreen('tasks'));
+      document.getElementById('kpiCardHabits').addEventListener('click', () => switchScreen('habits'));
+      document.getElementById('kpiCardFinance').addEventListener('click', () => switchScreen('finance'));
+      document.getElementById('linkAllTasks').addEventListener('click', () => switchScreen('tasks'));
+      document.getElementById('linkAllProjects').addEventListener('click', () => switchScreen('projects'));
+      document.getElementById('bannerBtnGoals').addEventListener('click', () => switchScreen('goals'));
+      document.getElementById('linkAllFinance').addEventListener('click', () => switchScreen('finance'));
+
+      const headerDatePicker = document.getElementById('headerDatePicker');
+      document.getElementById('btnToday').addEventListener('click', () => {
+        headerDatePicker.value = appData.selectedDate || getLocalDateString();
+        if (typeof headerDatePicker.showPicker === 'function') {
+          try { headerDatePicker.showPicker(); } catch (e) { headerDatePicker.click(); }
+        } else {
+          headerDatePicker.click();
+        }
+      });
+      headerDatePicker.addEventListener('change', event => {
+        if (event.target.value) setSelectedDate(event.target.value);
+      });
+
+      document.getElementById('selectMonth').addEventListener('change', (e) => {
+        calMonth = Number(e.target.value);
+        updateDateFromHeader();
+      });
+
+      document.getElementById('selectYear').addEventListener('change', (e) => {
+        calYear = Number(e.target.value);
+        updateDateFromHeader();
+      });
+
+      document.getElementById('btnCalPrevHeader').addEventListener('click', () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        syncHeaderMonthYear();
+        updateDateFromHeader();
+      });
+
+      document.getElementById('btnCalNextHeader').addEventListener('click', () => {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        syncHeaderMonthYear();
+        updateDateFromHeader();
+      });
+
+      const profileBtn = document.getElementById('profileSwitchBtn');
+      const profileMenu = document.getElementById('profileDropdown');
+      profileBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        profileMenu.classList.toggle('open');
+      });
+      profileMenu.addEventListener('click', event => event.stopPropagation());
+      document.addEventListener('click', () => profileMenu.classList.remove('open'));
+
+      document.getElementById('btnCreateNewProfile').addEventListener('click', () => {
+        const enteredName = prompt('Введите название нового профиля:');
+        if (!enteredName || !enteredName.trim()) return;
+        const cleanName = enteredName.trim();
+        const newId = 'p_' + Date.now();
+        profiles[newId] = {
+          name: cleanName,
+          avatarLetter: cleanName.charAt(0).toUpperCase(),
+          avatarImage: "",
+          selectedDate: getLocalDateString(),
+          goals: [], tasks: [], projects: [], habits: [], finances: [], notes: []
+        };
+        switchProfile(newId);
+      });
+
+      document.getElementById('openSettingsBtn').addEventListener('click', openProfileModal);
+      document.getElementById('btnEditCurrentProfile').addEventListener('click', () => {
+        profileMenu.classList.remove('open');
+        openProfileModal();
+      });
+      document.getElementById('btnProfileModalClose').addEventListener('click', closeProfileModal);
+      document.getElementById('btnProfileModalCancel').addEventListener('click', closeProfileModal);
+      document.getElementById('btnProfileModalSave').addEventListener('click', saveProfileSettings);
+
+      document.getElementById('avatarFileInput').addEventListener('change', handleAvatarUpload);
+      document.getElementById('btnRemoveAvatar').addEventListener('click', removeAvatar);
+
+      document.getElementById('openAdminBtn').addEventListener('click', () => {
+        document.getElementById('adminModal').classList.add('open');
+      });
+      document.getElementById('btnAdminModalClose').addEventListener('click', () => {
+        document.getElementById('adminModal').classList.remove('open');
+      });
+      document.getElementById('btnAdminModalClose2').addEventListener('click', () => {
+        document.getElementById('adminModal').classList.remove('open');
+      });
+      document.getElementById('btnCopyInvite').addEventListener('click', () => {
+        const inp = document.getElementById('generatedInviteInput');
+        inp.select();
+        try {
+          navigator.clipboard.writeText(inp.value);
+          alert('Ссылка-приглашение скопирована в буфер обмена!');
+        } catch(e) {
+          alert('Ссылка: ' + inp.value);
+        }
+      });
+
+      const handleInstallClick = () => {
+        if (window.deferredPwaPrompt) {
+          window.deferredPwaPrompt.prompt();
+          window.deferredPwaPrompt.userChoice.then(choiceResult => {
+            if (choiceResult.outcome === 'accepted') {
+              alert('Приложение My Life System успешно установлено!');
+            }
+            window.deferredPwaPrompt = null;
+          });
+        } else {
+          switchScreen('guide');
+          alert('Инструкция по установке: на iPhone нажмите «Поделиться» → «На экран “Домой”». На Android нажмите меню браузера (три точки) → «Установить приложение».');
+        }
+      };
+      document.getElementById('btnInstallPwaTop').addEventListener('click', handleInstallClick);
+      document.getElementById('btnInstallPwaGuide').addEventListener('click', handleInstallClick);
+
+      document.getElementById('btnAddGoalMain').addEventListener('click', () => openModal('goal'));
+      document.getElementById('btnAddTaskMain').addEventListener('click', () => openModal('task'));
+      document.getElementById('btnAddProjectMain').addEventListener('click', () => openModal('project'));
+      document.getElementById('btnAddHabitMain').addEventListener('click', () => openModal('habit'));
+      document.getElementById('btnAddIncomeMain').addEventListener('click', () => openModal('income'));
+      document.getElementById('btnAddExpenseMain').addEventListener('click', () => openModal('expense'));
+      document.getElementById('btnAddNoteMain').addEventListener('click', () => openModal('note'));
+
+      document.getElementById('btnModalClose').addEventListener('click', closeModal);
+      document.getElementById('btnModalCancel').addEventListener('click', closeModal);
+      document.getElementById('btnModalSave').addEventListener('click', saveModalData);
+
+      document.querySelectorAll('#taskCategoryFilters .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#taskCategoryFilters .pill-btn').forEach(b => {
+            b.style.background = 'rgba(255, 255, 255, 0.9)';
+            b.style.color = 'var(--text-main)';
+          });
+          btn.style.background = 'var(--burgundy)';
+          btn.style.color = '#FFFFFF';
+          currentTaskFilter = btn.getAttribute('data-cat');
+          renderTasks();
+        });
+      });
+
+      document.getElementById('btnCalFullPrev').addEventListener('click', () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        syncHeaderMonthYear();
+        renderCalendar();
+      });
+      document.getElementById('btnCalFullToday').addEventListener('click', () => setSelectedDate(getLocalDateString()));
+      document.getElementById('btnCalFullNext').addEventListener('click', () => {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        syncHeaderMonthYear();
+        renderCalendar();
+      });
+    }
+
+    function renderAvatarElement(container, profile) {
+      container.innerHTML = '';
+      if (profile.avatarImage) {
+        const img = document.createElement('img');
+        img.src = profile.avatarImage;
+        img.alt = profile.name || 'Аватар';
+        container.appendChild(img);
+      } else {
+        const span = document.createElement('span');
+        span.textContent = profile.avatarLetter || (profile.name ? profile.name.charAt(0).toUpperCase() : '👤');
+        container.appendChild(span);
+      }
+    }
+
+    function renderProfileMenu() {
+      const container = document.getElementById('profileDropdownList');
+      container.innerHTML = '';
+      Object.entries(profiles).forEach(([pid, profile]) => {
+        const item = document.createElement('div');
+        item.className = 'profile-item' + (pid === currentProfileId ? ' active' : '');
+        item.dataset.profileId = pid;
+
+        const left = document.createElement('div');
+        left.className = 'profile-item-left';
+
+        const av = document.createElement('div');
+        av.className = 'profile-item-avatar';
+        renderAvatarElement(av, profile);
+
+        const label = document.createElement('span');
+        label.className = 'profile-item-label';
+        label.textContent = profile.name || 'Профиль';
+
+        left.append(av, label);
+
+        const actions = document.createElement('div');
+        actions.className = 'profile-item-actions';
+        if (pid === currentProfileId) {
+          const check = document.createElement('span');
+          check.textContent = '✓';
+          check.style.color = 'var(--burgundy)';
+          check.style.fontWeight = '700';
+          actions.appendChild(check);
+        }
+
+        if (pid !== 'p_main') {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'profile-action-btn';
+          delBtn.textContent = 'Удалить';
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!confirm(`Удалить профиль «${profile.name}» и все его данные?`)) return;
+            delete profiles[pid];
+            if (currentProfileId === pid) currentProfileId = 'p_main';
+            appData = profiles[currentProfileId];
+            renderProfileMenu();
+            updateProfileHeader();
+            syncDateControlsFromSelectedDate();
+            renderAll();
+          });
+          actions.appendChild(delBtn);
+        }
+
+        item.append(left, actions);
+        item.addEventListener('click', () => switchProfile(pid));
+        container.appendChild(item);
+      });
+    }
+
+    function updateProfileHeader() {
+      document.getElementById('currentProfileName').textContent = appData.name || 'Профиль';
+      const headerAvatar = document.getElementById('currentProfileAvatar');
+      renderAvatarElement(headerAvatar, appData);
+    }
+
+    function switchProfile(pid) {
+      if (!profiles[pid]) return;
+      currentProfileId = pid;
+      appData = profiles[pid];
+      if (!appData.selectedDate) appData.selectedDate = getLocalDateString();
+      updateProfileHeader();
+      renderProfileMenu();
+      syncDateControlsFromSelectedDate();
+      document.getElementById('profileDropdown').classList.remove('open');
+      renderAll();
+    }
+
+    function openProfileModal() {
+      document.getElementById('inputProfileName').value = appData.name || '';
+      const preview = document.getElementById('modalAvatarPreview');
+      renderAvatarElement(preview, appData);
+      document.getElementById('profileEditModal').classList.add('open');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileEditModal').classList.remove('open');
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        appData.avatarImage = e.target.result;
+        renderAvatarElement(document.getElementById('modalAvatarPreview'), appData);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeAvatar() {
+      appData.avatarImage = '';
+      renderAvatarElement(document.getElementById('modalAvatarPreview'), appData);
+    }
+
+    function saveProfileSettings() {
+      const newName = document.getElementById('inputProfileName').value.trim();
+      if (newName) {
+        appData.name = newName;
+        appData.avatarLetter = newName.charAt(0).toUpperCase();
+      }
+      updateProfileHeader();
+      renderProfileMenu();
+      saveAppState();
+      closeProfileModal();
+    }
+
+    function syncHeaderMonthYear() {
+      const month = document.getElementById('selectMonth');
+      const year = document.getElementById('selectYear');
+      month.value = String(calMonth);
+      if (![...year.options].some(opt => Number(opt.value) === calYear)) {
+        const opt = document.createElement('option');
+        opt.value = String(calYear);
+        opt.textContent = String(calYear);
+        year.appendChild(opt);
+      }
+      year.value = String(calYear);
+    }
+
+    function syncDateControlsFromSelectedDate() {
+      const parts = (appData.selectedDate || getLocalDateString()).split('-').map(Number);
+      calYear = parts[0];
+      calMonth = parts[1] - 1;
+      syncHeaderMonthYear();
+      document.getElementById('dayNumberBadge').textContent = String(parts[2]);
+    }
+
+    function setSelectedDate(dateString) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return;
+      const [year, month, day] = dateString.split('-').map(Number);
+      const check = new Date(year, month - 1, day);
+      if (check.getFullYear() !== year || check.getMonth() !== month - 1 || check.getDate() !== day) return;
+      appData.selectedDate = dateString;
+      syncDateControlsFromSelectedDate();
+      renderAll();
+    }
+
+    function updateDateFromHeader() {
+      const oldDay = Number((appData.selectedDate || getLocalDateString()).slice(8, 10)) || 1;
+      const lastDay = new Date(calYear, calMonth + 1, 0).getDate();
+      const day = Math.min(oldDay, lastDay);
+      setSelectedDate(`${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`);
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+
+      const targetScreen = document.getElementById('screen-' + screenId);
+      if (targetScreen) targetScreen.classList.add('active');
+
+      const targetNav = document.querySelector(`.nav-item[data-screen="${screenId}"]`);
+      if (targetNav) targetNav.classList.add('active');
+    }
+
+    function saveAppState() {
+      try {
+        SafeStorage.setItem(STORAGE_KEY, JSON.stringify({ currentProfileId, profiles }));
+      } catch (error) {}
+    }
+
+    function renderAll() {
+      saveAppState();
+      renderDashboard();
+      renderGoals();
+      renderTasks();
+      renderProjects();
+      renderHabits();
+      renderCalendar();
+      renderFinance();
+      renderNotes();
+      renderStats();
+    }
+
+    function renderDashboard() {
+      const curDate = appData.selectedDate;
+
+      const totalGoals = appData.goals.length;
+      const doneGoals = appData.goals.filter(g => g.done).length;
+      const goalPct = totalGoals ? Math.round((doneGoals / totalGoals) * 100) : 0;
+      updateRing('ringGoals', 'ringGoalsText', goalPct);
+      document.getElementById('kpiGoalsVal').textContent = `${doneGoals} / ${totalGoals}`;
+
+      const dayTasks = appData.tasks.filter(t => t.date === curDate);
+      const dayTasksDone = dayTasks.filter(t => t.done).length;
+      const taskPct = dayTasks.length ? Math.round((dayTasksDone / dayTasks.length) * 100) : 0;
+      updateRing('ringTasks', 'ringTasksText', taskPct);
+      document.getElementById('kpiTasksVal').textContent = `${dayTasks.length} задачи`;
+      document.getElementById('kpiTasksSub').textContent = `${dayTasksDone} завершено`;
+
+      const totalHabits = appData.habits.length;
+      const doneHabits = appData.habits.filter(h => h.records[curDate]).length;
+      const habitPct = totalHabits ? Math.round((doneHabits / totalHabits) * 100) : 0;
+      updateRing('ringHabits', 'ringHabitsText', habitPct);
+      document.getElementById('kpiHabitsVal').textContent = `${doneHabits} / ${totalHabits}`;
+
+      let actualBal = 0;
+      let monthIncome = 0;
+      let monthExpense = 0;
+      let futureIncome = 0;
+      const curMonthStr = curDate.slice(0, 7);
+
+      appData.finances.forEach(f => {
+        const isPastOrToday = f.date <= curDate;
+        const isCurMonth = f.date.startsWith(curMonthStr);
+
+        if (f.type === 'income') {
+          if (isPastOrToday) {
+            actualBal += f.amount;
+            if (isCurMonth) monthIncome += f.amount;
+          } else {
+            futureIncome += f.amount;
+          }
+        } else if (f.type === 'expense') {
+          if (isPastOrToday) {
+            actualBal -= f.amount;
+            if (isCurMonth) monthExpense += f.amount;
+          }
+        }
+      });
+
+      document.getElementById('kpiBalanceVal').textContent = formatRub(actualBal);
+      document.getElementById('kpiFutureIncome').textContent = `Остаток: ~ ${formatRub(actualBal + futureIncome)}`;
+      document.getElementById('dashIncomeVal').textContent = `+ ${formatRub(monthIncome)} ▲`;
+      document.getElementById('dashExpenseVal').textContent = `- ${formatRub(monthExpense)} ▼`;
+      document.getElementById('dashNetVal').textContent = formatRub(monthIncome - monthExpense);
+
+      const tasksContainer = document.getElementById('dashTasksPillsList');
+      tasksContainer.innerHTML = '';
+      if (dayTasks.length === 0) {
+        tasksContainer.innerHTML = '<div style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 12px 0;">На этот день задач нет</div>';
+      } else {
+        dayTasks.forEach(task => {
+          const row = document.createElement('div');
+          row.className = 'item-pill-row';
+
+          const left = document.createElement('div');
+          left.className = 'pill-left';
+
+          const chk = document.createElement('div');
+          chk.className = `custom-circle-check ${task.done ? (task.category === 'Работа' ? 'checked-burgundy' : 'checked') : ''}`;
+          chk.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+          chk.addEventListener('click', () => toggleTask(task.id));
+
+          const title = document.createElement('span');
+          title.className = `pill-title ${task.done ? 'done' : ''}`;
+          title.textContent = task.title;
+
+          left.appendChild(chk);
+          left.appendChild(title);
+
+          const badge = document.createElement('span');
+          badge.className = 'badge-pill';
+          badge.textContent = task.category;
+
+          row.appendChild(left);
+          row.appendChild(badge);
+          tasksContainer.appendChild(row);
+        });
+      }
+
+      const projContainer = document.getElementById('dashProjectsPillsList');
+      projContainer.innerHTML = '';
+      appData.projects.slice(0, 3).forEach(proj => {
+        const row = document.createElement('div');
+        row.className = 'item-pill-row';
+
+        const left = document.createElement('div');
+        left.className = 'pill-left';
+
+        const chk = document.createElement('div');
+        chk.className = `custom-circle-check ${proj.done ? 'checked' : ''}`;
+        chk.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        chk.addEventListener('click', () => toggleProject(proj.id));
+
+        const title = document.createElement('span');
+        title.className = `pill-title ${proj.done ? 'done' : ''}`;
+        title.textContent = proj.title;
+
+        left.appendChild(chk);
+        left.appendChild(title);
+
+        const dl = document.createElement('span');
+        dl.style.fontSize = '12px';
+        dl.style.color = 'var(--slate-blue-dark)';
+        dl.textContent = `до ${formatShortDate(proj.deadline)}`;
+
+        row.appendChild(left);
+        row.appendChild(dl);
+        projContainer.appendChild(row);
+      });
+    }
+
+    function updateRing(elementId, textId, percent) {
+      const circle = document.getElementById(elementId);
+      const text = document.getElementById(textId);
+      const color = getProgressColor(percent);
+      circle.style.stroke = color;
+      circle.style.strokeDashoffset = 100 - percent;
+      text.textContent = percent + '%';
+    }
+
+    function renderGoals() {
+      const container = document.getElementById('goalsListGrid');
+      container.innerHTML = '';
+
+      const total = appData.goals.length;
+      const done = appData.goals.filter(g => g.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const color = getProgressColor(pct);
+
+      document.getElementById('goalsTotalPercent').textContent = pct + '%';
+      document.getElementById('goalsTotalPercent').style.color = color;
+      const bar = document.getElementById('goalsProgressBar');
+      bar.style.width = pct + '%';
+      bar.style.background = color;
+
+      appData.goals.forEach(goal => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+
+        const top = document.createElement('div');
+        top.innerHTML = `
+          <div class="item-card-top">
+            <span class="badge-pill">${goal.category}</span>
+            <div class="custom-circle-check ${goal.done ? 'checked' : ''}">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+          </div>
+          <div class="item-card-title ${goal.done ? 'done' : ''}">${goal.title}</div>
+          ${goal.desc ? `<p class="item-card-desc">${goal.desc}</p>` : ''}
+        `;
+        top.querySelector('.custom-circle-check').addEventListener('click', () => toggleGoal(goal.id));
+
+        const footer = document.createElement('div');
+        footer.className = 'item-card-footer';
+        footer.innerHTML = `
+          <span>Дедлайн: ${formatShortDate(goal.date)}</span>
+          <button type="button" class="btn-icon-del">Удалить</button>
+        `;
+        footer.querySelector('.btn-icon-del').addEventListener('click', () => deleteItem('goals', goal.id));
+
+        card.appendChild(top);
+        card.appendChild(footer);
+        container.appendChild(card);
+      });
+    }
+
+    function renderTasks() {
+      const container = document.getElementById('tasksListGrid');
+      container.innerHTML = '';
+
+      let list = appData.tasks;
+      if (currentTaskFilter !== 'Все') {
+        list = list.filter(t => t.category === currentTaskFilter);
+      }
+
+      list.forEach(task => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+
+        const top = document.createElement('div');
+        top.innerHTML = `
+          <div class="item-card-top">
+            <span class="badge-pill">${task.category}</span>
+            <div class="custom-circle-check ${task.done ? 'checked' : ''}">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+          </div>
+          <div class="item-card-title ${task.done ? 'done' : ''}">${task.title}</div>
+        `;
+        top.querySelector('.custom-circle-check').addEventListener('click', () => toggleTask(task.id));
+
+        const footer = document.createElement('div');
+        footer.className = 'item-card-footer';
+        footer.innerHTML = `
+          <span>${formatShortDate(task.date)} ${task.deadline ? '• ' + task.deadline : ''}</span>
+          <button type="button" class="btn-icon-del">Удалить</button>
+        `;
+        footer.querySelector('.btn-icon-del').addEventListener('click', () => deleteItem('tasks', task.id));
+
+        card.appendChild(top);
+        card.appendChild(footer);
+        container.appendChild(card);
+      });
+    }
+
+    function renderProjects() {
+      const container = document.getElementById('projectsListGrid');
+      container.innerHTML = '';
+
+      const total = appData.projects.length;
+      const done = appData.projects.filter(p => p.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const color = getProgressColor(pct);
+
+      document.getElementById('projectsTotalPercent').textContent = pct + '%';
+      document.getElementById('projectsTotalPercent').style.color = color;
+      const bar = document.getElementById('projectsProgressBar');
+      bar.style.width = pct + '%';
+      bar.style.background = color;
+
+      appData.projects.forEach((proj, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+
+        const top = document.createElement('div');
+        top.innerHTML = `
+          <div class="item-card-top">
+            <span style="font-size: 11px; font-weight: 700; color: var(--burgundy); text-transform: uppercase;">Проект №${proj.num || (idx + 1)}</span>
+            <div class="custom-circle-check ${proj.done ? 'checked' : ''}">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+          </div>
+          <div class="item-card-title ${proj.done ? 'done' : ''}">${proj.title}</div>
+        `;
+        top.querySelector('.custom-circle-check').addEventListener('click', () => toggleProject(proj.id));
+
+        const footer = document.createElement('div');
+        footer.className = 'item-card-footer';
+        footer.innerHTML = `
+          <span>Дедлайн: ${formatShortDate(proj.deadline)}</span>
+          <button type="button" class="btn-icon-del">Удалить</button>
+        `;
+        footer.querySelector('.btn-icon-del').addEventListener('click', () => deleteItem('projects', proj.id));
+
+        card.appendChild(top);
+        card.appendChild(footer);
+        container.appendChild(card);
+      });
+    }
+
+    function renderHabits() {
+      const container = document.getElementById('habitsFullList');
+      container.innerHTML = '';
+
+      const [y, m] = appData.selectedDate.split('-').map(Number);
+      const daysInMonth = new Date(y, m, 0).getDate();
+
+      appData.habits.forEach(h => {
+        let count = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          if (h.records[ds]) count++;
+        }
+        const pct = Math.round((count / daysInMonth) * 100);
+        const color = getProgressColor(pct);
+
+        const row = document.createElement('div');
+        row.className = 'habit-row-item';
+
+        const titleCol = document.createElement('div');
+        titleCol.style.width = '200px';
+        titleCol.style.flexShrink = '0';
+        titleCol.innerHTML = `
+          <div style="font-weight: 600; font-size: 14px;">${h.name}</div>
+          <div style="font-size: 12px; color: ${color}; font-weight: 700;">${pct}% (${count}/${daysInMonth} дн)</div>
+        `;
+
+        const bubblesWrap = document.createElement('div');
+        bubblesWrap.style.display = 'flex';
+        bubblesWrap.style.gap = '6px';
+        bubblesWrap.style.flex = '1';
+        bubblesWrap.style.overflowX = 'auto';
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const isDone = !!h.records[ds];
+          const b = document.createElement('div');
+          b.className = `habit-bubble ${isDone ? 'done' : ''}`;
+          b.textContent = d;
+          b.addEventListener('click', () => {
+            h.records[ds] = !h.records[ds];
+            renderAll();
+          });
+          bubblesWrap.appendChild(b);
+        }
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn-icon-del';
+        del.textContent = '✕';
+        del.addEventListener('click', () => deleteItem('habits', h.id));
+
+        row.appendChild(titleCol);
+        row.appendChild(bubblesWrap);
+        row.appendChild(del);
+        container.appendChild(row);
+      });
+    }
+
+    function renderCalendar() {
+      const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+      document.getElementById('calFullTitle').textContent = `${months[calMonth]} ${calYear}`;
+
+      const grid = document.getElementById('calDaysGridFull');
+      grid.innerHTML = '';
+
+      const wds = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+      wds.forEach(w => {
+        const th = document.createElement('div');
+        th.className = 'cal-th';
+        th.textContent = w;
+        grid.appendChild(th);
+      });
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const shift = (firstDay + 6) % 7;
+      const daysInCur = new Date(calYear, calMonth + 1, 0).getDate();
+      const daysInPrev = new Date(calYear, calMonth, 0).getDate();
+
+      for (let i = shift - 1; i >= 0; i--) {
+        const d = daysInPrev - i;
+        const cell = document.createElement('div');
+        cell.className = 'cal-day-cell other-month';
+        cell.innerHTML = `<span class="cal-day-num">${d}</span>`;
+        grid.appendChild(cell);
+      }
+
+      for (let d = 1; d <= daysInCur; d++) {
+        const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const cell = document.createElement('div');
+        cell.className = 'cal-day-cell';
+        if (ds === getLocalDateString()) cell.classList.add('today');
+        if (ds === appData.selectedDate) cell.classList.add('selected');
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'cal-day-num';
+        numSpan.textContent = d;
+        cell.appendChild(numSpan);
+
+        const goals = appData.goals.filter(g => g.date === ds);
+        const tasks = appData.tasks.filter(t => t.date === ds);
+        const projects = appData.projects.filter(p => p.deadline === ds);
+
+        goals.forEach(g => {
+          const tag = document.createElement('div');
+          tag.className = 'cal-event-tag event-tag-goal';
+          tag.textContent = `🎯 ${g.title}`;
+          tag.addEventListener('click', (e) => { e.stopPropagation(); switchScreen('goals'); });
+          cell.appendChild(tag);
+        });
+
+        tasks.forEach(t => {
+          const tag = document.createElement('div');
+          tag.className = 'cal-event-tag event-tag-task';
+          tag.textContent = `📌 ${t.title}`;
+          tag.addEventListener('click', (e) => { e.stopPropagation(); switchScreen('tasks'); });
+          cell.appendChild(tag);
+        });
+
+        projects.forEach(p => {
+          const tag = document.createElement('div');
+          tag.className = 'cal-event-tag event-tag-proj';
+          tag.textContent = `📁 ${p.title}`;
+          tag.addEventListener('click', (e) => { e.stopPropagation(); switchScreen('projects'); });
+          cell.appendChild(tag);
+        });
+
+        cell.addEventListener('click', () => setSelectedDate(ds));
+        grid.appendChild(cell);
+      }
+
+      const totalCells = shift + daysInCur;
+      const rem = (7 - (totalCells % 7)) % 7;
+      for (let i = 1; i <= rem; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-day-cell other-month';
+        cell.innerHTML = `<span class="cal-day-num">${i}</span>`;
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderFinance() {
+      const curDate = appData.selectedDate;
+      let actualBal = 0;
+      let actualInc = 0;
+      let actualExp = 0;
+      let futureInc = 0;
+
+      appData.finances.forEach(f => {
+        const isPastOrToday = f.date <= curDate;
+        if (f.type === 'income') {
+          if (isPastOrToday) {
+            actualBal += f.amount;
+            actualInc += f.amount;
+          } else {
+            futureInc += f.amount;
+          }
+        } else if (f.type === 'expense') {
+          if (isPastOrToday) {
+            actualBal -= f.amount;
+            actualExp += f.amount;
+          }
+        }
+      });
+
+      document.getElementById('finPageBalance').textContent = formatRub(actualBal);
+      document.getElementById('finPageIncome').textContent = `+${formatRub(actualInc)}`;
+      document.getElementById('finPageExpense').textContent = `-${formatRub(actualExp)}`;
+      document.getElementById('finPageFuture').textContent = `+${formatRub(futureInc)}`;
+
+      const incList = document.getElementById('finIncomesList');
+      incList.innerHTML = '';
+      appData.finances.filter(f => f.type === 'income').forEach(f => {
+        const isFuture = f.date > curDate;
+        const row = document.createElement('div');
+        row.className = 'item-pill-row';
+        row.innerHTML = `
+          <div class="pill-left">
+            <div>
+              <div class="pill-title">${f.title} ${isFuture ? '<span style="font-size:10px; color:var(--gold-dark); font-weight:700;">(ОЖИДАЕТСЯ)</span>' : ''}</div>
+              <div style="font-size: 11px; color: var(--text-muted);">${formatShortDate(f.date)} • ${f.category}</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-weight:700; color:var(--sage-dark);">+${formatRub(f.amount)}</span>
+            <button type="button" class="btn-icon-del">✕</button>
+          </div>
+        `;
+        row.querySelector('.btn-icon-del').addEventListener('click', () => deleteItem('finances', f.id));
+        incList.appendChild(row);
+      });
+
+      const expList = document.getElementById('finExpensesList');
+      expList.innerHTML = '';
+      appData.finances.filter(f => f.type === 'expense').forEach(f => {
+        const row = document.createElement('div');
+        row.className = 'item-pill-row';
+        row.innerHTML = `
+          <div class="pill-left">
+            <div>
+              <div class="pill-title">${f.title}</div>
+              <div style="font-size: 11px; color: var(--text-muted);">${formatShortDate(f.date)} • ${f.category}</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-weight:700; color:var(--burgundy);">-${formatRub(f.amount)}</span>
+            <button type="button" class="btn-icon-del">✕</button>
+          </div>
+        `;
+        row.querySelector('.btn-icon-del').addEventListener('click', () => deleteItem('finances', f.id));
+        expList.appendChild(row);
+      });
+    }
+
+    function renderNotes() {
+      const container = document.getElementById('notesListGrid');
+      container.innerHTML = '';
+      appData.notes.forEach(n => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-card-top">
+            <span class="badge-pill">${n.category}</span>
+            <button type="button" class="btn-icon-del">✕</button>
+          </div>
+          <div style="font-size:14px; color:var(--text-main); line-height:1.5;">${n.text}</div>
+        `;
+        card.querySelector('.btn-icon-del').addEventListener('click', () => deleteItem('notes', n.id));
+        container.appendChild(card);
+      });
+    }
+
+    function renderStats() {
+      const total = appData.tasks.length;
+      const done = appData.tasks.filter(t => t.done).length;
+      const inProg = total - done;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('stTotalTasks').textContent = total;
+      document.getElementById('stDoneTasks').textContent = done;
+      document.getElementById('stInProgTasks').textContent = inProg;
+      document.getElementById('stProdPercent').textContent = pct + '%';
+
+      const catCounts = {};
+      ['Работа', 'Личное', 'Финансы', 'Семья', 'Здоровье', 'Обучение', 'Дом'].forEach(c => catCounts[c] = 0);
+      appData.tasks.forEach(t => { if (catCounts[t.category] !== undefined) catCounts[t.category]++; });
+
+      const list = document.getElementById('statsSpheresList');
+      list.innerHTML = '';
+      for (const [c, count] of Object.entries(catCounts)) {
+        const bPct = total ? Math.round((count / total) * 100) : 0;
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-size:13px;">
+            <span>${c}</span>
+            <span style="font-weight:600;">${count} (${bPct}%)</span>
+          </div>
+          <div class="progress-bar-wrap" style="height:6px; margin:4px 0 8px;">
+            <div class="progress-bar-fill" style="width: ${bPct}%; background: var(--burgundy);"></div>
+          </div>
+        `;
+        list.appendChild(row);
+      }
+    }
+
+    function toggleGoal(id) {
+      const g = appData.goals.find(x => x.id === id);
+      if (g) { g.done = !g.done; renderAll(); }
+    }
+
+    function toggleTask(id) {
+      const t = appData.tasks.find(x => x.id === id);
+      if (t) { t.done = !t.done; renderAll(); }
+    }
+
+    function toggleProject(id) {
+      const p = appData.projects.find(x => x.id === id);
+      if (p) { p.done = !p.done; renderAll(); }
+    }
+
+    function deleteItem(col, id) {
+      appData[col] = appData[col].filter(x => x.id !== id);
+      renderAll();
+    }
+
+    function openModal(type) {
+      document.getElementById('entryType').value = type;
+      document.getElementById('inputTitle').value = '';
+      document.getElementById('inputDesc').value = '';
+      document.getElementById('inputAmount').value = '';
+      document.getElementById('inputDate').value = appData.selectedDate;
+
+      const groupAmount = document.getElementById('formGroupAmount');
+      groupAmount.style.display = (type === 'income' || type === 'expense') ? 'block' : 'none';
+
+      document.getElementById('entryModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('entryModal').classList.remove('open');
+    }
+
+    function saveModalData() {
+      const type = document.getElementById('entryType').value;
+      const title = document.getElementById('inputTitle').value.trim();
+      const date = document.getElementById('inputDate').value || appData.selectedDate;
+      const category = document.getElementById('selectCategory').value;
+      const desc = document.getElementById('inputDesc').value.trim();
+      const amount = Number(document.getElementById('inputAmount').value) || 0;
+      const id = 'id_' + Date.now();
+
+      if (type !== 'note' && !title) {
+        alert('Пожалуйста, введите название');
+        return;
+      }
+
+      if (type === 'goal') {
+        appData.goals.unshift({ id, title, date, category, done: false, desc });
+      } else if (type === 'task') {
+        appData.tasks.unshift({ id, title, date, category, done: false, deadline: desc });
+      } else if (type === 'project') {
+        appData.projects.unshift({ id, num: appData.projects.length + 1, title, deadline: date, done: false });
+      } else if (type === 'habit') {
+        appData.habits.push({ id, name: title, records: {} });
+      } else if (type === 'income' || type === 'expense') {
+        appData.finances.unshift({ id, type, title, date, category, amount, comment: desc });
+      } else if (type === 'note') {
+        appData.notes.unshift({ id, category, text: desc || title });
+      }
+
+      closeModal();
+      renderAll();
+    }
+
+    function formatRub(num) {
+      return num.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function formatShortDate(ds) {
+      if (!ds) return '';
+      const [y, m, d] = ds.split('-');
+      const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      return `${parseInt(d)} ${months[parseInt(m) - 1]}`;
+    }
+
+    // PWA Service Worker регистрация и событие beforeinstallprompt
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        try {
+          navigator.serviceWorker.register('sw.js').catch(() => {});
+        } catch(e) {}
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      window.deferredPwaPrompt = e;
+      const topBtn = document.getElementById('btnInstallPwaTop');
+      if (topBtn) topBtn.style.display = 'inline-flex';
+    });
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
