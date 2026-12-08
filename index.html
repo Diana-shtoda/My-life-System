@@ -2015,97 +2015,21 @@
 
     // СИСТЕМА ПРОФИЛЕЙ И ИЗОЛИРОВАННЫХ АККАУНТОВ
     const profiles = {
-      p_main: {
-        name: "Юлия (Основной)",
-        avatarLetter: "Ю",
-        avatarImage: "",
-        selectedDate: getLocalDateString(),
-        goals: [
-          { id: "g1", title: "Создать планер My Life System", date: "2026-12-15", category: "Работа", done: false, desc: "Протестировать автономность и дизайн" },
-          { id: "g2", title: "Портфолио с карточками товаров", date: "2026-12-25", category: "Работа", done: false, desc: "Примеры для маркетплейсов" },
-          { id: "g3", title: "Сформировать подушку безопасности", date: "2026-12-31", category: "Финансы", done: true, desc: "Вклад в банке" }
-        ],
-        tasks: [
-          { id: "t1", title: "Протестировать автоподсчет на Дашборде", date: "2026-12-10", category: "Работа", done: false, deadline: "12:00" },
-          { id: "t2", title: "Оформить визуал планера в обновленной палитре", date: "2026-12-10", category: "Работа", done: true, deadline: "16:00" },
-          { id: "t3", title: "Прогулка на свежем воздухе 30 мин", date: "2026-12-10", category: "Здоровье", done: true, deadline: "19:00" }
-        ],
-        projects: [
-          { id: "p1", num: 1, title: "Создание веб-планера My Life System", deadline: "2026-12-15", done: false },
-          { id: "p2", num: 2, title: "Портфолио с карточками товаров", deadline: "2026-12-25", done: false },
-          { id: "p3", num: 3, title: "Запуск личного блога для работы", deadline: "2026-12-28", done: false }
-        ],
-        habits: [
-          { id: "h1", name: "Пить 2 л воды", records: { "2026-12-10": true } },
-          { id: "h2", name: "Чтение книги (20 стр)", records: { "2026-12-10": true } },
-          { id: "h3", name: "Утренняя зарядка", records: { "2026-12-10": true } },
-          { id: "h4", name: "Вечерняя рефлексия", records: { "2026-12-10": false } }
-        ],
-        finances: [
-          { id: "f1", type: "income", date: "2026-12-01", title: "Аванс за проект", category: "Работа", amount: 45000, comment: "Основная часть" },
-          { id: "f2", type: "income", date: "2026-12-15", title: "Зарплата / Финал", category: "Работа", amount: 140000, comment: "Плановое поступление" },
-          { id: "f3", type: "expense", date: "2026-12-05", title: "Продукты", category: "Дом", amount: 4800, comment: "Супермаркет" },
-          { id: "f4", type: "expense", date: "2026-12-08", title: "Связь и интернет", category: "Личное", amount: 2100, comment: "Оплата услуг" }
-        ],
-        notes: [
-          { id: "n1", category: "Идеи", text: "Добавить кнопку выгрузки резервной копии данных в JSON для удобного переноса между устройствами." },
-          { id: "n2", category: "Рефлексия", text: "Планировать утро накануне вечером дает потрясающее ощущение спокойствия." }
-        ]
-      },
-      p_work: {
-        name: "Рабочий / Проекты",
-        avatarLetter: "💼",
-        avatarImage: "",
-        selectedDate: getLocalDateString(),
-        goals: [
-          { id: "gw1", title: "Запустить продажи планера на WB и Ozon", date: "2026-12-20", category: "Работа", done: false, desc: "Оформить карточки и инфографику" }
-        ],
-        tasks: [
-          { id: "tw1", title: "Составить техническое задание буклета", date: "2026-12-10", category: "Работа", done: true, deadline: "14:00" },
-          { id: "tw2", title: "Провести ревью макетов", date: "2026-12-10", category: "Работа", done: false, deadline: "18:00" }
-        ],
-        projects: [
-          { id: "pw1", num: 1, title: "Масштабирование магазина", deadline: "2026-12-30", done: false }
-        ],
-        habits: [
-          { id: "hw1", name: "Анализ метрик дня", records: { "2026-12-10": true } }
-        ],
-        finances: [
-          { id: "fw1", type: "income", date: "2026-12-10", title: "Оплата по договору", category: "Работа", amount: 80000, comment: "Клиент #1" }
-        ],
-        notes: [
-          { id: "nw1", category: "Важное", text: "Проверить поставки и остатки на складе." }
-        ]
-      },
-      p_personal: {
-        name: "Личное и Семья",
-        avatarLetter: "🌿",
-        avatarImage: "",
-        selectedDate: getLocalDateString(),
-        goals: [
-          { id: "gp1", title: "Семейная поездка на выходные", date: "2026-12-28", category: "Семья", done: false, desc: "Забронировать домик в лесу" }
-        ],
-        tasks: [
-          { id: "tp1", title: "Купить подарки близким", date: "2026-12-10", category: "Семья", done: true, deadline: "17:00" },
-          { id: "tp2", title: "Записаться на спа", date: "2026-12-10", category: "Здоровье", done: false, deadline: "19:30" }
-        ],
-        projects: [
-          { id: "pp1", num: 1, title: "Уютный ремонт в гостиной", deadline: "2026-12-31", done: false }
-        ],
-        habits: [
-          { id: "hp1", name: "Медитация 15 минут", records: { "2026-12-10": true } },
-          { id: "hp2", name: "Прогулка без телефона", records: { "2026-12-10": true } }
-        ],
-        finances: [
-          { id: "fp1", type: "expense", date: "2026-12-10", title: "Подарки к Новому Году", category: "Семья", amount: 12000, comment: "Сюрпризы" }
-        ],
-        notes: [
-          { id: "np1", category: "Мысли", text: "Ценить каждый момент с любимыми людьми." }
-        ]
-      }
-    };
+  p_main: {
+    name: "Мой профиль",
+    avatarLetter: "М",
+    avatarImage: "",
+    selectedDate: getLocalDateString(),
+    goals: [],
+    tasks: [],
+    projects: [],
+    habits: [],
+    finances: [],
+    notes: []
+  }
+};
 
-    const STORAGE_KEY = 'myLifeSystemData_v2';
+    const STORAGE_KEY = 'myLifeSystemData_v3';
     let savedState = null;
     try {
       const raw = SafeStorage.getItem(STORAGE_KEY);
