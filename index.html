@@ -1957,12 +1957,7 @@
   </div>
 
   <!-- МОДАЛЬНОЕ ОКНО ПАНЕЛИ ВЛАДЕЛЬЦА / АДМИНКИ -->
-  <div class="modal-overlay" id="adminModal">
-    <div class="modal-window" style="max-width: 600px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <h3 class="serif-title" style="font-size: 20px;">Панель владельца My Life System</h3>
-        <button type="button" class="btn-icon-del" id="btnAdminModalClose" style="font-size: 18px;">✕</button>
-      </div>
+
 
       <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">
         Здесь подготовлена архитектура для управления покупками, создания одноразовых ключей доступа, генерации приглашений и отправки централизованных обновлений.
@@ -2246,25 +2241,7 @@
       document.getElementById('avatarFileInput').addEventListener('change', handleAvatarUpload);
       document.getElementById('btnRemoveAvatar').addEventListener('click', removeAvatar);
 
-      document.getElementById('openAdminBtn').addEventListener('click', () => {
-        document.getElementById('adminModal').classList.add('open');
-      });
-      document.getElementById('btnAdminModalClose').addEventListener('click', () => {
-        document.getElementById('adminModal').classList.remove('open');
-      });
-      document.getElementById('btnAdminModalClose2').addEventListener('click', () => {
-        document.getElementById('adminModal').classList.remove('open');
-      });
-      document.getElementById('btnCopyInvite').addEventListener('click', () => {
-        const inp = document.getElementById('generatedInviteInput');
-        inp.select();
-        try {
-          navigator.clipboard.writeText(inp.value);
-          alert('Ссылка-приглашение скопирована в буфер обмена!');
-        } catch(e) {
-          alert('Ссылка: ' + inp.value);
-        }
-      });
+      
 
       const handleInstallClick = () => {
         if (window.deferredPwaPrompt) {
