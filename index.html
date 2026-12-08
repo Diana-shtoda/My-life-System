@@ -281,7 +281,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: var(--transition);
-      display: inline-flex;
+     display: none;
       align-items: center;
       gap: 8px;
       box-shadow: 0 2px 8px rgba(110, 85, 85, 0.04);
@@ -3133,12 +3133,38 @@
       });
     }
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      window.deferredPwaPrompt = e;
-      const topBtn = document.getElementById('btnInstallPwaTop');
-      if (topBtn) topBtn.style.display = 'inline-flex';
-    });
+   function hideInstallButton() {
+  const topBtn = document.getElementById('btnInstallPwaTop');
+  if (topBtn) topBtn.style.display = 'none';
+}
+
+// Проверяем, не установлено ли уже приложение
+if (window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true) {
+  hideInstallButton();
+}
+
+// Показываем кнопку, только если браузер разрешил установку
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+
+  if (window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true) {
+    hideInstallButton();
+    return;
+  }
+
+  window.deferredPwaPrompt = e;
+
+  const topBtn = document.getElementById('btnInstallPwaTop');
+  if (topBtn) topBtn.style.display = 'inline-flex';
+});
+
+// Скрываем кнопку после успешной установки
+window.addEventListener('appinstalled', () => {
+  window.deferredPwaPrompt = null;
+  hideInstallButton();
+});
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
