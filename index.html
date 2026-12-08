@@ -2140,8 +2140,8 @@
     }
 
     function initApp() {
-      if (!appData.selectedDate) appData.selectedDate = getLocalDateString();
-      setupEventListeners();
+      appData.selectedDate = getLocalDateString();
+  setupEventListeners();
       renderProfileMenu();
       updateProfileHeader();
       syncDateControlsFromSelectedDate();
