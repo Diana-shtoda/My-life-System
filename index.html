@@ -2172,13 +2172,8 @@
 
       const headerDatePicker = document.getElementById('headerDatePicker');
       document.getElementById('btnToday').addEventListener('click', () => {
-        headerDatePicker.value = appData.selectedDate || getLocalDateString();
-        if (typeof headerDatePicker.showPicker === 'function') {
-          try { headerDatePicker.showPicker(); } catch (e) { headerDatePicker.click(); }
-        } else {
-          headerDatePicker.click();
-        }
-      });
+  setSelectedDate(getLocalDateString());
+});
       headerDatePicker.addEventListener('change', event => {
         if (event.target.value) setSelectedDate(event.target.value);
       });
