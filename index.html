@@ -2031,10 +2031,20 @@
 };
 
     const STORAGE_KEY = 'myLifeSystemData_v3';
+const OLD_STORAGE_KEY = 'myLifeSystemData_v2';
     let savedState = null;
     try {
-      const raw = SafeStorage.getItem(STORAGE_KEY);
-      if (raw) savedState = JSON.parse(raw);
+      let raw = SafeStorage.getItem(STORAGE_KEY);
+
+if (!raw) {
+  raw = SafeStorage.getItem(OLD_STORAGE_KEY);
+
+  if (raw) {
+    SafeStorage.setItem(STORAGE_KEY, raw);
+  }
+}
+
+if (raw) savedState = JSON.parse(raw);
     } catch (e) {}
 
     if (savedState && savedState.profiles && typeof savedState.profiles === 'object') {
